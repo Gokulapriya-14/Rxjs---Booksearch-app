@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>Book Search</h2>
+  <input type="text" [formControl]="searchControl" placeholder="Search books..." />
+
+  <ul>
+    <li *ngFor="let book of books()">
+      {{ book.title }}
+    </li>
+  </ul>
+
+  <p *ngIf="books().length === 0 && searchControl.value && searchControl.value.trim().length > 0">
+    No books found for "{{ searchControl.value }}"
+  </p>
+</div>
